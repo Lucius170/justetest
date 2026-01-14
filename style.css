@@ -1,0 +1,120 @@
+/* RESET & BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 10;
+}
+
+.navbar .logo img {
+  height: 50px; /* ajuster la taille du logo */
+  width: auto;
+}
+
+/* 🔥 ANIMATION DE FOND STYLE FEU 🔥 */
+.background-animation {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(-45deg, 
+    #0000FF,   /* bleu vif */
+    #8A2BE2,   /* violet électrique */
+    #FF4500,   /* orange flamboyant */
+    #FF0000    /* rouge intense */
+  );
+  background-size: 300% 300%;
+  animation: fireFlow 6s ease-in-out infinite;
+  z-index: -1;
+  filter: blur(10px); /* effet brume colorée */
+}
+
+@keyframes fireFlow {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* CONTENU */
+.container {
+  position: relative;
+  text-align: center;
+  padding: 100px 20px 60px; /* padding top augmenté pour laisser place à la navbar */
+  color: #fff;
+}
+
+h1 {
+  font-size: 3.2rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+}
+
+.intro {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+/* BOUTONS */
+.choice-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.choice {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border: 2px solid #ffffff88;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.choice:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.choice:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* TEXTE INFORMATIF SOUS LES BOUTONS */
+.info-box {
+  margin-top: 40px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 20px 25px;
+  border-radius: 15px;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
